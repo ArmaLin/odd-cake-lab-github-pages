@@ -88,7 +88,21 @@ function getOrCreateOrdersSheet() {
 
   let sheet = spreadsheet.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = spreadsheet.insertSheet(SHEET_NAME);
+    const sheets = spreadsheet.getSheets();
+    const firstSheet = sheets[0];
+    const firstRow = firstSheet && firstSheet.getLastRow() > 0
+      ? firstSheet.getRange(1, 1, 1, ORDER_HEADERS.length).getValues()[0]
+      : [];
+    const firstRowMatchesHeaders = ORDER_HEADERS.every(function(header, index) {
+      return firstRow[index] === header;
+    });
+
+    if (sheets.length === 1 && firstSheet && (firstSheet.getLastRow() === 0 || firstRowMatchesHeaders)) {
+      firstSheet.setName(SHEET_NAME);
+      sheet = firstSheet;
+    } else {
+      sheet = spreadsheet.insertSheet(SHEET_NAME);
+    }
   }
 
   if (sheet.getLastRow() === 0) {

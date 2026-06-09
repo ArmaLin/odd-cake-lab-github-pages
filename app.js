@@ -1,4 +1,4 @@
-const GAS_WEB_APP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxoVLY0RjX1wWIHpUtt2W8pQPEBl2QFsOVviDc3nqnAsavveYv2RkQHKwrfUkPtkP9Khg/exec';
 
 const menuCategories = ['怪奇生日蛋糕', '外星甜點', '迷你怪蛋糕'];
 
