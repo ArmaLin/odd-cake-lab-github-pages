@@ -43,6 +43,41 @@ status
 
 `items_json` 會包含商品名稱、數量、尺寸、怪異程度、單價、小計與備註。
 
+## 建立菜單工作表
+
+Apps Script 會自動建立並初始化以下兩個工作表：
+
+```text
+MenuCategories
+MenuItems
+```
+
+如果你想手動建立，請照下列欄位順序。
+
+### MenuCategories 欄位
+
+| 欄位 | 說明 |
+| --- | --- |
+| `name` | 分類名稱，例如 `怪奇生日蛋糕` |
+| `sort_order` | 排序數字，越小越前面 |
+| `enabled` | `TRUE` 或空白代表顯示，`FALSE` 代表隱藏 |
+
+### MenuItems 欄位
+
+| 欄位 | 說明 |
+| --- | --- |
+| `id` | 商品唯一代號，只用英文、數字、連字號，例如 `eyeball-strawberry-cake` |
+| `category` | 商品分類，需對應 `MenuCategories.name` |
+| `name` | 商品名稱 |
+| `price` | 基本價格，填數字 |
+| `description` | 商品描述 |
+| `image` | 商品圖片路徑，例如 `images/cakes/eyeball-strawberry-cake.svg` |
+| `alt` | 圖片替代文字 |
+| `enabled` | `TRUE` 或空白代表上架，`FALSE` 代表下架 |
+| `sort_order` | 排序數字，越小越前面 |
+
+網站進入菜單頁時會讀取 `MenuCategories` 和 `MenuItems`。讀取失敗時，前端會暫時顯示內建示範菜單，避免網站壞掉。
+
 ## 貼上 Apps Script
 
 1. 在 Google Sheet 上方選單點 `Extensions > Apps Script`。

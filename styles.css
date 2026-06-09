@@ -394,6 +394,31 @@ img {
   margin-bottom: 22px;
 }
 
+.menu-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: #e7fff4;
+  padding: 10px;
+  box-shadow: 4px 4px 0 rgba(37, 27, 43, 0.16);
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 950;
+}
+
+.menu-source span {
+  flex: 1 1 190px;
+}
+
+.menu-source-error {
+  background: #fff0f3;
+  color: var(--danger);
+}
+
 .tabs {
   display: flex;
   gap: 8px;

@@ -10,6 +10,7 @@
 - 部署：GitHub Pages
 - 簡易後端：Google Apps Script Web App
 - 訂單資料：Google Sheet 的 `Orders` 工作表
+- 菜單資料：Google Sheet 的 `MenuCategories`、`MenuItems` 工作表
 - 不需要：npm install、build、Node.js server、Vercel、Supabase、Python、FastAPI、Cloudflare
 
 ## 專案檔案
@@ -45,6 +46,22 @@ created_at, order_no, order_type, customer_name, customer_phone, pickup_time, it
 ```
 
 欄位說明請看 [docs/GOOGLE_SHEET_SETUP.md](docs/GOOGLE_SHEET_SETUP.md)。
+
+`MenuCategories` 與 `MenuItems` 不必先手動建立。Apps Script 第一次收到 `?action=menu` 讀菜單請求時，會自動建立這兩個工作表並填入 6 筆示範商品。
+
+## 如何從 Google Sheet 新增菜單商品
+
+1. 打開 Google Sheet。
+2. 到 `MenuCategories` 工作表新增分類，欄位是 `name`、`sort_order`、`enabled`。
+3. 到 `MenuItems` 工作表新增商品，欄位是 `id`、`category`、`name`、`price`、`description`、`image`、`alt`、`enabled`、`sort_order`。
+4. `category` 要對應 `MenuCategories.name`；`price` 填數字；`enabled` 填 `TRUE` 或留空代表上架，填 `FALSE` 代表下架。
+5. 回網站菜單頁按 `重新整理菜單`，或重新整理網頁。
+
+`image` 可以先填現有 SVG 路徑，例如：
+
+```text
+images/cakes/eyeball-strawberry-cake.svg
+```
 
 ## 如何貼上 Apps Script Code.gs
 

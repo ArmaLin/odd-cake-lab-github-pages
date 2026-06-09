@@ -1,8 +1,8 @@
 const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxoVLY0RjX1wWIHpUtt2W8pQPEBl2QFsOVviDc3nqnAsavveYv2RkQHKwrfUkPtkP9Khg/exec';
 
-const menuCategories = ['怪奇生日蛋糕', '外星甜點', '迷你怪蛋糕'];
+const fallbackMenuCategories = ['怪奇生日蛋糕', '外星甜點', '迷你怪蛋糕'];
 
-const menuItems = [
+const fallbackMenuItems = [
   {
     id: 'eyeball-strawberry-cake',
     category: '怪奇生日蛋糕',
@@ -58,6 +58,11 @@ const menuItems = [
     alt: '黃色檸檬塔，上方有可愛骷髏糖霜裝飾'
   }
 ];
+
+let menuCategories = [...fallbackMenuCategories];
+let menuItems = [...fallbackMenuItems];
+let menuLoadState = 'idle';
+let menuLoadMessage = '目前顯示內建示範菜單';
 
 const sizeOptions = [
   { label: '4吋', add: 0 },
@@ -213,11 +218,18 @@ function renderStart() {
 
 function renderMenu() {
   const products = menuItems.filter((item) => item.category === currentCategory);
+  const menuStatusClass = menuLoadState === 'error' ? 'menu-source menu-source-error' : 'menu-source';
   app.innerHTML = `
     <section aria-labelledby="menu-title">
       <div class="menu-header">
         <h1 class="page-title" id="menu-title">怪奇蛋糕菜單</h1>
         <p class="lead">取餐方式：${escapeHtml(getOrderTypeLabel(orderType))}。點商品可選尺寸、怪異程度與備註。</p>
+        <div class="${menuStatusClass}">
+          <span>${escapeHtml(menuLoadMessage)}</span>
+          <button class="button button-small" type="button" data-action="reload-menu">
+            ${menuLoadState === 'loading' ? '讀取中...' : '重新整理菜單'}
+          </button>
+        </div>
       </div>
 
       <div class="tabs" role="tablist" aria-label="商品分類">
@@ -238,7 +250,16 @@ function renderMenu() {
       </div>
 
       <div class="product-grid">
-        ${products.map(renderProductCard).join('')}
+        ${
+          products.length
+            ? products.map(renderProductCard).join('')
+            : `
+              <div class="empty-state">
+                <h2>這個分類目前沒有上架商品</h2>
+                <p>請到 Google Sheet 的 MenuItems 工作表新增商品，或切換其他分類。</p>
+              </div>
+            `
+        }
       </div>
 
       <div class="view-actions">
@@ -597,6 +618,132 @@ function isGasUrlConfigured() {
   return GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE');
 }
 
+function getMenuApiUrl() {
+  const url = new URL(GAS_WEB_APP_URL);
+  url.searchParams.set('action', 'menu');
+  url.searchParams.set('t', String(Date.now()));
+  return url.toString();
+}
+
+function fetchMenuWithJsonp() {
+  return new Promise((resolve, reject) => {
+    const callbackName = `oddCakeMenuCallback${Date.now()}${Math.floor(Math.random() * 1000)}`;
+    const script = document.createElement('script');
+    const timeout = window.setTimeout(() => {
+      cleanup();
+      reject(new Error('讀取 Google Sheet 菜單逾時'));
+    }, 10000);
+
+    function cleanup() {
+      window.clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = (payload) => {
+      cleanup();
+      resolve(payload);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('無法載入 Google Sheet 菜單'));
+    };
+
+    const url = new URL(getMenuApiUrl());
+    url.searchParams.set('callback', callbackName);
+    script.src = url.toString();
+    document.body.appendChild(script);
+  });
+}
+
+function normalizeCategoryList(categories) {
+  if (!Array.isArray(categories)) return [];
+
+  return categories
+    .map((category) => String(category || '').trim())
+    .filter(Boolean);
+}
+
+function normalizeMenuItem(item) {
+  const id = String(item?.id || '').trim();
+  const category = String(item?.category || '').trim();
+  const name = String(item?.name || '').trim();
+  const price = Number(item?.price);
+
+  if (!id || !category || !name || !Number.isFinite(price) || price <= 0) {
+    return null;
+  }
+
+  return {
+    id,
+    category,
+    name,
+    price,
+    description: String(item?.description || '').trim(),
+    image: String(item?.image || 'images/cakes/monster-mouth-rainbow-cake.svg').trim(),
+    alt: String(item?.alt || name).trim()
+  };
+}
+
+async function loadMenuFromSheet({ force = false } = {}) {
+  if (!isGasUrlConfigured()) {
+    menuLoadState = 'error';
+    menuLoadMessage = '尚未設定 Google Apps Script Web App URL，目前顯示內建示範菜單';
+    return;
+  }
+
+  if (menuLoadState === 'loading' && !force) return;
+
+  menuLoadState = 'loading';
+  menuLoadMessage = '正在從 Google Sheet 讀取菜單...';
+  if (currentView === 'menu') renderMenu();
+
+  try {
+    const payload = await fetchMenuWithJsonp();
+
+    if (!payload.ok) {
+      throw new Error(payload.error || '菜單 API 回傳失敗');
+    }
+
+    const loadedCategories = normalizeCategoryList(payload.categories);
+    const loadedItems = Array.isArray(payload.items)
+      ? payload.items.map(normalizeMenuItem).filter(Boolean)
+      : [];
+
+    if (!loadedCategories.length || !loadedItems.length) {
+      throw new Error('Google Sheet 菜單沒有可上架商品');
+    }
+
+    const categoriesWithProducts = [...loadedCategories];
+    loadedItems.forEach((item) => {
+      if (!categoriesWithProducts.includes(item.category)) {
+        categoriesWithProducts.push(item.category);
+      }
+    });
+
+    menuCategories = categoriesWithProducts;
+    menuItems = loadedItems;
+    if (!menuCategories.includes(currentCategory)) {
+      currentCategory = menuCategories[0];
+    }
+
+    menuLoadState = 'loaded';
+    menuLoadMessage = '菜單已從 Google Sheet 載入';
+  } catch (error) {
+    console.warn('Cannot load menu from Google Sheet', error);
+    menuCategories = [...fallbackMenuCategories];
+    menuItems = [...fallbackMenuItems];
+    if (!menuCategories.includes(currentCategory)) {
+      currentCategory = menuCategories[0];
+    }
+    menuLoadState = 'error';
+    menuLoadMessage = '讀不到 Google Sheet 菜單，目前顯示內建示範菜單';
+  }
+
+  if (currentView === 'menu') renderMenu();
+}
+
 async function submitOrder(event) {
   event.preventDefault();
 
@@ -701,6 +848,9 @@ document.addEventListener('click', (event) => {
       currentView = 'menu';
     }
     render();
+    if (currentView === 'menu') {
+      loadMenuFromSheet();
+    }
   }
 
   if (action === 'go-cart') {
@@ -712,11 +862,16 @@ document.addEventListener('click', (event) => {
     setOrderType(trigger.dataset.orderType);
     currentView = 'menu';
     render();
+    loadMenuFromSheet();
   }
 
   if (action === 'switch-category') {
     currentCategory = trigger.dataset.category;
     renderMenu();
+  }
+
+  if (action === 'reload-menu') {
+    loadMenuFromSheet({ force: true });
   }
 
   if (action === 'open-product') {
@@ -779,3 +934,4 @@ app.addEventListener('submit', (event) => {
 });
 
 render();
+loadMenuFromSheet();
