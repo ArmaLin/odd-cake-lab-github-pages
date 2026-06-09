@@ -625,38 +625,6 @@ function getMenuApiUrl() {
   return url.toString();
 }
 
-function fetchMenuWithJsonp() {
-  return new Promise((resolve, reject) => {
-    const callbackName = `oddCakeMenuCallback${Date.now()}${Math.floor(Math.random() * 1000)}`;
-    const script = document.createElement('script');
-    const timeout = window.setTimeout(() => {
-      cleanup();
-      reject(new Error('讀取 Google Sheet 菜單逾時'));
-    }, 10000);
-
-    function cleanup() {
-      window.clearTimeout(timeout);
-      delete window[callbackName];
-      script.remove();
-    }
-
-    window[callbackName] = (payload) => {
-      cleanup();
-      resolve(payload);
-    };
-
-    script.onerror = () => {
-      cleanup();
-      reject(new Error('無法載入 Google Sheet 菜單'));
-    };
-
-    const url = new URL(getMenuApiUrl());
-    url.searchParams.set('callback', callbackName);
-    script.src = url.toString();
-    document.body.appendChild(script);
-  });
-}
-
 function normalizeCategoryList(categories) {
   if (!Array.isArray(categories)) return [];
 
@@ -700,7 +668,11 @@ async function loadMenuFromSheet({ force = false } = {}) {
   if (currentView === 'menu') renderMenu();
 
   try {
-    const payload = await fetchMenuWithJsonp();
+    const response = await fetch(getMenuApiUrl(), {
+      method: 'GET',
+      cache: 'no-store'
+    });
+    const payload = await response.json();
 
     if (!payload.ok) {
       throw new Error(payload.error || '菜單 API 回傳失敗');
