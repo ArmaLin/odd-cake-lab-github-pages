@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Alien meteor matcha cake</title>
+  <desc id="desc">A matcha cake with meteor candies and a tiny alien monster.</desc>
+  <rect width="512" height="512" rx="48" fill="#e8fff2"/>
+  <path d="M76 424h360" fill="none" stroke="#251b2b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M106 234c18-72 78-116 150-116s132 44 150 116l22 154H84l22-154z" fill="#72d35d" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M96 294c82 42 230 42 320-2l12 96H84l12-94z" fill="#c8f37b" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M164 142c-16-42 7-76 50-78 18 27 12 62-18 82" fill="#50d8a4" stroke="#251b2b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M348 142c16-42-7-76-50-78-18 27-12 62 18 82" fill="#50d8a4" stroke="#251b2b" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="210" cy="212" r="35" fill="#fff" stroke="#251b2b" stroke-width="10"/>
+  <circle cx="210" cy="212" r="12" fill="#251b2b"/>
+  <circle cx="302" cy="212" r="35" fill="#fff" stroke="#251b2b" stroke-width="10"/>
+  <circle cx="302" cy="212" r="12" fill="#251b2b"/>
+  <path d="M232 270c16 13 33 13 50 0" fill="none" stroke="#251b2b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M152 320l28-42 49 12-28 44-49-14z" fill="#7b6cff" stroke="#251b2b" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M324 300l38-30 38 30-14 48h-48l-14-48z" fill="#ffd84d" stroke="#251b2b" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M254 96l9-26 9 26 26 9-26 9-9 26-9-26-26-9 26-9z" fill="#ff7a59" stroke="#251b2b" stroke-width="8" stroke-linejoin="round"/>
+</svg>

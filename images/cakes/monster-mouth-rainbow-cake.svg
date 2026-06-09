@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Monster mouth rainbow cake</title>
+  <desc id="desc">A small rainbow cake shaped like a friendly monster mouth.</desc>
+  <rect width="512" height="512" rx="48" fill="#e9fbff"/>
+  <path d="M78 424h356" fill="none" stroke="#251b2b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M116 194c34-50 92-78 154-74 62 4 108 38 134 86l16 176H92l24-188z" fill="#50d8a4" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M106 266h308l-8 116H98l8-116z" fill="#fff" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M114 292h292" stroke="#ff5f86" stroke-width="18"/>
+  <path d="M112 322h296" stroke="#ffd84d" stroke-width="18"/>
+  <path d="M106 352h306" stroke="#5f8dff" stroke-width="18"/>
+  <path d="M154 244c54 58 156 58 214 0" fill="#251b2b"/>
+  <path d="M188 250l24 34 24-34" fill="#fff"/>
+  <path d="M284 250l24 34 24-34" fill="#fff"/>
+  <circle cx="196" cy="180" r="36" fill="#fff" stroke="#251b2b" stroke-width="10"/>
+  <circle cx="196" cy="180" r="12" fill="#251b2b"/>
+  <circle cx="316" cy="180" r="36" fill="#fff" stroke="#251b2b" stroke-width="10"/>
+  <circle cx="316" cy="180" r="12" fill="#251b2b"/>
+  <path d="M152 128l-18-54 46 34" fill="#ff5f86" stroke="#251b2b" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M360 128l18-54-46 34" fill="#ff5f86" stroke="#251b2b" stroke-width="10" stroke-linejoin="round"/>
+</svg>

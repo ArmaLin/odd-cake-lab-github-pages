@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="怪蛋糕研究所 Odd Cake Lab 測試用點餐網站。可瀏覽怪奇造型蛋糕、加入購物車並送出測試訂單。"
+    />
+    <title>怪蛋糕研究所 | Odd Cake Lab</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">跳到主要內容</a>
+
+    <header class="site-header">
+      <button class="brand-button" type="button" data-action="go-home" aria-label="返回首頁">
+        <span class="brand-mark" aria-hidden="true">OCL</span>
+        <span>
+          <span class="brand-title">怪蛋糕研究所</span>
+          <span class="brand-subtitle">Odd Cake Lab</span>
+        </span>
+      </button>
+
+      <button class="cart-button" type="button" data-action="go-cart" aria-label="查看購物車">
+        <span aria-hidden="true">購物車</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main id="app" class="app-shell" tabindex="-1"></main>
+
+    <div id="modal-root" class="modal-root" hidden></div>
+
+    <footer class="site-footer">
+      <p>此網站為測試用途，請勿真的付款。付款方式請以現場櫃檯說明為準。</p>
+    </footer>
+
+    <noscript>
+      <div class="noscript-message">
+        此網站需要 JavaScript 才能使用點餐流程，請啟用瀏覽器 JavaScript。
+      </div>
+    </noscript>
+
+    <script src="app.js"></script>
+  </body>
+</html>

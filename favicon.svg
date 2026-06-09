@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Odd Cake Lab">
+  <rect width="64" height="64" rx="12" fill="#ffd84d"/>
+  <path d="M14 40c2-15 14-25 28-20 7 3 11 9 12 20H14z" fill="#ff5f86" stroke="#251b2b" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="27" cy="32" r="7" fill="#fff" stroke="#251b2b" stroke-width="3"/>
+  <circle cx="27" cy="32" r="3" fill="#5f8dff"/>
+  <circle cx="42" cy="32" r="7" fill="#fff" stroke="#251b2b" stroke-width="3"/>
+  <circle cx="42" cy="32" r="3" fill="#50d8a4"/>
+  <path d="M27 44c5 4 10 4 15 0" fill="none" stroke="#251b2b" stroke-width="4" stroke-linecap="round"/>
+</svg>

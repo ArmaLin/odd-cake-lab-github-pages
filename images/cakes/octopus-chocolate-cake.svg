@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Octopus chocolate cake</title>
+  <desc id="desc">A chocolate cake with cute purple octopus tentacles.</desc>
+  <rect width="512" height="512" rx="48" fill="#efe1ff"/>
+  <path d="M80 420h352" fill="none" stroke="#251b2b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M116 210h280l32 178H84l32-178z" fill="#6b3f2a" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M116 210c23-68 84-104 154-100 72 4 116 42 126 100" fill="#8b5cf6" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M150 198c-76 0-82 86-26 116 44 23 72-19 42-42-17-13-39-10-48 2" fill="none" stroke="#b784ff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M360 198c76 0 82 86 26 116-44 23-72-19-42-42 17-13 39-10 48 2" fill="none" stroke="#b784ff" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="214" cy="174" r="28" fill="#fff" stroke="#251b2b" stroke-width="10"/>
+  <circle cx="214" cy="174" r="10" fill="#251b2b"/>
+  <circle cx="298" cy="174" r="28" fill="#fff" stroke="#251b2b" stroke-width="10"/>
+  <circle cx="298" cy="174" r="10" fill="#251b2b"/>
+  <path d="M224 236c24 17 46 17 68 0" fill="none" stroke="#251b2b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M110 278c72 34 212 36 292-3" fill="none" stroke="#ffcf5a" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="150" cy="340" r="9" fill="#ffcf5a"/>
+  <circle cx="208" cy="358" r="9" fill="#ffcf5a"/>
+  <circle cx="306" cy="348" r="9" fill="#ffcf5a"/>
+  <circle cx="366" cy="332" r="9" fill="#ffcf5a"/>
+</svg>

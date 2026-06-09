@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">UFO pudding cake</title>
+  <desc id="desc">A smooth pudding cake with a cute UFO candy decoration.</desc>
+  <rect width="512" height="512" rx="48" fill="#f4f0ff"/>
+  <path d="M80 424h352" fill="none" stroke="#251b2b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M124 230h264l32 154H92l32-154z" fill="#ffd84d" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M124 230c18-60 70-96 132-96s114 36 132 96" fill="#fff0a6" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M152 310c60 24 148 26 210 0" fill="none" stroke="#ff7a59" stroke-width="20" stroke-linecap="round"/>
+  <ellipse cx="256" cy="154" rx="88" ry="34" fill="#7fdcff" stroke="#251b2b" stroke-width="12"/>
+  <path d="M204 154c10-48 92-48 104 0" fill="#d7fbff" stroke="#251b2b" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="210" cy="158" r="10" fill="#ff5f86" stroke="#251b2b" stroke-width="6"/>
+  <circle cx="256" cy="166" r="10" fill="#50d8a4" stroke="#251b2b" stroke-width="6"/>
+  <circle cx="302" cy="158" r="10" fill="#ffd84d" stroke="#251b2b" stroke-width="6"/>
+  <path d="M216 202l-28 52" stroke="#5f8dff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 204v58" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M296 202l28 52" stroke="#5f8dff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="206" cy="340" r="9" fill="#fff"/>
+  <circle cx="300" cy="342" r="9" fill="#fff"/>
+</svg>

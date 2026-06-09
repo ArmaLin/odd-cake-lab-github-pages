@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Skull lemon tart cake</title>
+  <desc id="desc">A lemon tart with a cute sugar skull frosting decoration.</desc>
+  <rect width="512" height="512" rx="48" fill="#fff6d7"/>
+  <path d="M82 424h348" fill="none" stroke="#251b2b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M108 260c24-70 84-112 150-112s126 42 150 112l22 124H84l24-124z" fill="#ffd84d" stroke="#251b2b" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M116 276c72 38 202 38 280 0" fill="none" stroke="#ff9f43" stroke-width="24" stroke-linecap="round"/>
+  <path d="M188 138c0-50 136-50 136 0 34 12 52 38 52 78 0 64-52 96-120 96s-120-32-120-96c0-40 18-66 52-78z" fill="#fff" stroke="#251b2b" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="216" cy="208" r="24" fill="#251b2b"/>
+  <circle cx="296" cy="208" r="24" fill="#251b2b"/>
+  <path d="M248 238l8-18 8 18-8 14-8-14z" fill="#251b2b"/>
+  <path d="M220 272h72" stroke="#251b2b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M236 262v24M256 260v28M276 262v24" stroke="#251b2b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M166 122l-20-38 42 10" fill="#50d8a4" stroke="#251b2b" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M346 122l20-38-42 10" fill="#50d8a4" stroke="#251b2b" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="168" cy="338" r="10" fill="#fff"/>
+  <circle cx="230" cy="358" r="10" fill="#fff"/>
+  <circle cx="334" cy="336" r="10" fill="#fff"/>
+</svg>
